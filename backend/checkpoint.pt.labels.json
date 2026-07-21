@@ -1,0 +1,16 @@
+{
+  "label_map": {
+    "sp001": 0,
+    "sp002": 1,
+    "sp003": 2,
+    "sp004": 3,
+    "sp005": 4
+  },
+  "species_names": {
+    "sp001": "Mango (Mangifera indica)",
+    "sp002": "Neem (Azadirachta indica)",
+    "sp003": "Banyan (Ficus benghalensis)",
+    "sp004": "Hibiscus (Hibiscus rosa-sinensis)",
+    "sp005": "Rose (Rosa indica)"
+  }
+}

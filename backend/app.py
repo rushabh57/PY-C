@@ -117,8 +117,8 @@ def predict_fusion(
         "confidence": round(top_conf, 4),
         "confident": is_confident(top_conf),
         "top_k": format_result(fused, label_map, species_names, top_k=3),
-        "individual": {
-            organ_a: round(conf_a, 4),
-            organ_b: round(conf_b, 4),
+       "individual": {
+            "photo_a": {"organ": organ_a, "confidence": round(conf_a, 4)},
+            "photo_b": {"organ": organ_b, "confidence": round(conf_b, 4)},
         },
     }

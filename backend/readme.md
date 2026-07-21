@@ -1,3 +1,8 @@
+# try fronted 
+node install
+npm run dev
+
+# for backend
 pip install -r Requirements.txt
 
 # train model

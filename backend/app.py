@@ -1,60 +1,58 @@
 # """
 # app.py
 # ------
-# FastAPI inference server.
+# FastAPI inference server for medicinal plant identification
+# (prototype-based, MediOrg-style relevance x reliability fusion).
 
 # Run: uvicorn app:app --reload --port 8000
-
-# Endpoints:
-#   POST /predict          multipart: image, organ  -> single-organ prediction
-#   POST /predict-fusion    multipart: image_a, organ_a, image_b, organ_b -> fused prediction
-#   GET  /health
 # """
 
 # import io
-# import json
-
+# import logging
 # import torch
-# from fastapi import FastAPI, File, Form, UploadFile, HTTPException
+# import time
+
+# from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 # from fastapi.middleware.cors import CORSMiddleware
 # from PIL import Image
 
-# from model import build_model
-# from infer_utils import predict_single, format_result, fuse_predictions, is_confident
+# from model import build_embedding_backbone
+# from proto_infer import fuse_predictions, is_confident, load_prototypes, predict_single
+# import pandas as pd
 
-# CHECKPOINT_PATH = "checkpoint.pt"
-# LABELS_PATH = "checkpoint.pt.labels.json"
+# PROTOTYPES_PATH = "prototypes.pt"
+# logging.basicConfig(
+#     level=logging.INFO,
+#     format="[%(asctime)s] %(message)s",
+#     datefmt="%H:%M:%S",
+# )
+# logger = logging.getLogger("plant-id")
 
-# app = FastAPI(title="Plant Species Identifier")
+# app = FastAPI(title="Medicinal Plant Identifier (few-shot, multi-organ fusion)")
 
 # app.add_middleware(
 #     CORSMiddleware,
-#     allow_origins=["*"],  # tighten in prod
+#     allow_origins=["*"],
 #     allow_methods=["*"],
 #     allow_headers=["*"],
 # )
 
 # device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-# model = None
-# label_map = {}
+# backbone = None
+# prototypes = {}
 # species_names = {}
 
 
 # @app.on_event("startup")
 # def load_model():
-#     global model, label_map, species_names
-#     with open(LABELS_PATH) as f:
-#         meta = json.load(f)
-#     label_map = meta["label_map"]
-#     species_names = meta["species_names"]
-
-#     m = build_model(num_classes=len(label_map), pretrained=False)
-#     ckpt = torch.load(CHECKPOINT_PATH, map_location=device)
-#     m.load_state_dict(ckpt["model_state"])
-#     m.to(device)
-#     m.eval()
-#     model = m
-#     print(f"[APP] model loaded, {len(label_map)} species")
+#     global backbone, prototypes, species_names
+#     logger.info("loading embedding backbone...")
+#     # print("[APP] loading embedding backbone...")
+#     backbone = build_embedding_backbone(device)
+#     prototypes, species_names = load_prototypes(PROTOTYPES_PATH)
+#     logger.info(f"loaded {len(prototypes)} prototype vectors, {len(species_names)} medicinal species: "
+#                 f"{sorted(species_names.values())}")
+#     # print(f"[APP] loaded {len(prototypes)} prototype vectors, {len(species_names)} medicinal species")
 
 
 # def _load_image(upload: UploadFile) -> Image.Image:
@@ -66,17 +64,27 @@
 
 # @app.get("/health")
 # def health():
-#     return {"status": "ok", "num_classes": len(label_map)}
+#     return {"status": "ok", "num_species": len(species_names), "species": sorted(species_names.values())}
 
 
 # @app.post("/predict")
 # def predict(image: UploadFile = File(...), organ: str = Form("leaf")):
-#     if model is None:
+#     if backbone is None:
 #         raise HTTPException(503, "Model not loaded")
 
+#     t0 = time.time()
 #     img = _load_image(image)
-#     probs, top_species_id, top_conf = predict_single(
-#         model, img, label_map, species_names, device, organ
+#     top_species_id, top_conf, top_k = predict_single(backbone, img, prototypes, species_names, organ)
+#     elapsed_ms = (time.time() - t0) * 1000
+
+#     conf_flag = is_confident(top_conf)
+#     top_k_str = ", ".join(f"{c['species_name']}={c['confidence']:.3f}" for c in top_k)
+
+#     logger.info(
+#         f"/predict  organ={organ:<8} "
+#         f"-> {species_names.get(top_species_id, top_species_id):<15} "
+#         f"conf={top_conf:.4f} ({'CONFIDENT' if conf_flag else 'low-confidence'})  "
+#         f"top3=[{top_k_str}]  {elapsed_ms:.0f}ms"
 #     )
 
 #     return {
@@ -84,7 +92,7 @@
 #         "top_species_name": species_names.get(top_species_id, top_species_id),
 #         "confidence": round(top_conf, 4),
 #         "confident": is_confident(top_conf),
-#         "top_k": format_result(probs, label_map, species_names, top_k=3),
+#         "top_k": top_k,
 #         "organ": organ,
 #     }
 
@@ -96,43 +104,58 @@
 #     image_b: UploadFile = File(...),
 #     organ_b: str = Form(...),
 # ):
-#     if model is None:
+#     if backbone is None:
 #         raise HTTPException(503, "Model not loaded")
 
+#     t0 = time.time()
 #     img_a = _load_image(image_a)
 #     img_b = _load_image(image_b)
 
-#     probs_a, _, conf_a = predict_single(model, img_a, label_map, species_names, device, organ_a)
-#     probs_b, _, conf_b = predict_single(model, img_b, label_map, species_names, device, organ_b)
+#     (top_species_id, top_conf, top_k), sims_a, sims_b, fusion_weights = fuse_predictions(
+#         backbone, img_a, organ_a, img_b, organ_b, prototypes, species_names
+#     )
+#     elapsed_ms = (time.time() - t0) * 1000
+#     conf_flag = is_confident(top_conf)
+#     top_k_str = ", ".join(f"{c['species_name']}={c['confidence']:.3f}" for c in top_k)
 
-#     fused = fuse_predictions(probs_a, organ_a, probs_b, organ_b)
-#     top_idx = int(torch.argmax(fused).item())
-#     idx_to_species = {v: k for k, v in label_map.items()}
-#     top_species_id = idx_to_species[top_idx]
-#     top_conf = float(fused[top_idx].item())
-
+#     logger.info(
+#         f"/predict-fusion  photo_a=[{organ_a}, conf={sims_a[top_species_id]:.3f}, "
+#         f"weight={fusion_weights['photo_a']:.3f}]  "
+#         f"photo_b=[{organ_b}, conf={sims_b[top_species_id]:.3f}, "
+#         f"weight={fusion_weights['photo_b']:.3f}]  "
+#         f"-> {species_names.get(top_species_id, top_species_id):<15} "
+#         f"fused_conf={top_conf:.4f} ({'CONFIDENT' if conf_flag else 'low-confidence'})  "
+#         f"top3=[{top_k_str}]  {elapsed_ms:.0f}ms"
+#     )
+    
 #     return {
 #         "top_species_id": top_species_id,
 #         "top_species_name": species_names.get(top_species_id, top_species_id),
 #         "confidence": round(top_conf, 4),
 #         "confident": is_confident(top_conf),
-#         "top_k": format_result(fused, label_map, species_names, top_k=3),
-#        "individual": {
-#             "photo_a": {"organ": organ_a, "confidence": round(conf_a, 4)},
-#             "photo_b": {"organ": organ_b, "confidence": round(conf_b, 4)},
+#         "top_k": top_k,
+#         "individual": {
+#             "photo_a": {"organ": organ_a, "confidence": round(sims_a[top_species_id], 4),
+#                         "fusion_weight": fusion_weights["photo_a"]},
+#             "photo_b": {"organ": organ_b, "confidence": round(sims_b[top_species_id], 4),
+#                         "fusion_weight": fusion_weights["photo_b"]},
 #         },
 #     }
 
 """
 app.py
 ------
-FastAPI inference server -- prototype-based (few-shot) version.
+FastAPI inference server for medicinal plant identification
+(prototype-based, MediOrg-style relevance x reliability fusion).
 
 Run: uvicorn app:app --reload --port 8000
 """
 
 import io
+import logging
+import time
 
+import pandas as pd
 import torch
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -143,7 +166,14 @@ from proto_infer import fuse_predictions, is_confident, load_prototypes, predict
 
 PROTOTYPES_PATH = "prototypes.pt"
 
-app = FastAPI(title="Plant Species Identifier (few-shot)")
+logging.basicConfig(
+    level=logging.INFO,
+    format="[%(asctime)s] %(message)s",
+    datefmt="%H:%M:%S",
+)
+logger = logging.getLogger("plant-id")
+
+app = FastAPI(title="Medicinal Plant Identifier (few-shot, multi-organ fusion)")
 
 app.add_middleware(
     CORSMiddleware,
@@ -161,10 +191,11 @@ species_names = {}
 @app.on_event("startup")
 def load_model():
     global backbone, prototypes, species_names
-    print("[APP] loading embedding backbone...")
+    logger.info("loading embedding backbone...")
     backbone = build_embedding_backbone(device)
     prototypes, species_names = load_prototypes(PROTOTYPES_PATH)
-    print(f"[APP] loaded {len(prototypes)} prototype vectors, {len(species_names)} species")
+    logger.info(f"loaded {len(prototypes)} prototype vectors, {len(species_names)} medicinal species: "
+                f"{sorted(species_names.values())}")
 
 
 def _load_image(upload: UploadFile) -> Image.Image:
@@ -176,7 +207,7 @@ def _load_image(upload: UploadFile) -> Image.Image:
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "num_species": len(species_names)}
+    return {"status": "ok", "num_species": len(species_names), "species": sorted(species_names.values())}
 
 
 @app.post("/predict")
@@ -184,14 +215,27 @@ def predict(image: UploadFile = File(...), organ: str = Form("leaf")):
     if backbone is None:
         raise HTTPException(503, "Model not loaded")
 
+    t0 = time.time()
     img = _load_image(image)
     top_species_id, top_conf, top_k = predict_single(backbone, img, prototypes, species_names, organ)
+    elapsed_ms = (time.time() - t0) * 1000
+
+    conf_flag = is_confident(top_conf)
+
+    logger.info(
+        f"/predict  organ={organ}  -> {species_names.get(top_species_id, top_species_id)}  "
+        f"conf={top_conf:.4f} ({'CONFIDENT' if conf_flag else 'low-confidence'})  {elapsed_ms:.0f}ms"
+    )
+    table_df = pd.DataFrame(top_k)[["species_name", "confidence"]]
+    table_df.columns = ["Species", "Confidence"]
+    print(table_df.to_markdown(index=False, floatfmt=".4f"))
+    print()
 
     return {
         "top_species_id": top_species_id,
         "top_species_name": species_names.get(top_species_id, top_species_id),
         "confidence": round(top_conf, 4),
-        "confident": is_confident(top_conf),
+        "confident": conf_flag,
         "top_k": top_k,
         "organ": organ,
     }
@@ -207,21 +251,45 @@ def predict_fusion(
     if backbone is None:
         raise HTTPException(503, "Model not loaded")
 
+    t0 = time.time()
     img_a = _load_image(image_a)
     img_b = _load_image(image_b)
 
-    (top_species_id, top_conf, top_k), sims_a, sims_b = fuse_predictions(
+    (top_species_id, top_conf, top_k), sims_a, sims_b, fusion_weights = fuse_predictions(
         backbone, img_a, organ_a, img_b, organ_b, prototypes, species_names
     )
+    elapsed_ms = (time.time() - t0) * 1000
+    conf_flag = is_confident(top_conf)
+
+    logger.info(
+        f"/predict-fusion  -> {species_names.get(top_species_id, top_species_id)}  "
+        f"fused_conf={top_conf:.4f} ({'CONFIDENT' if conf_flag else 'low-confidence'})  {elapsed_ms:.0f}ms"
+    )
+
+    organs_df = pd.DataFrame([
+        {"Photo": "photo_a", "Organ": organ_a, "Confidence": sims_a[top_species_id],
+         "Fusion Weight": fusion_weights["photo_a"]},
+        {"Photo": "photo_b", "Organ": organ_b, "Confidence": sims_b[top_species_id],
+         "Fusion Weight": fusion_weights["photo_b"]},
+    ])
+    print(organs_df.to_markdown(index=False, floatfmt=".4f"))
+    print()
+
+    top_k_df = pd.DataFrame(top_k)[["species_name", "confidence"]]
+    top_k_df.columns = ["Species", "Fused Confidence"]
+    print(top_k_df.to_markdown(index=False, floatfmt=".4f"))
+    print()
 
     return {
         "top_species_id": top_species_id,
         "top_species_name": species_names.get(top_species_id, top_species_id),
         "confidence": round(top_conf, 4),
-        "confident": is_confident(top_conf),
+        "confident": conf_flag,
         "top_k": top_k,
         "individual": {
-            "photo_a": {"organ": organ_a, "confidence": round(sims_a[top_species_id], 4)},
-            "photo_b": {"organ": organ_b, "confidence": round(sims_b[top_species_id], 4)},
+            "photo_a": {"organ": organ_a, "confidence": round(sims_a[top_species_id], 4),
+                        "fusion_weight": fusion_weights["photo_a"]},
+            "photo_b": {"organ": organ_b, "confidence": round(sims_b[top_species_id], 4),
+                        "fusion_weight": fusion_weights["photo_b"]},
         },
     }

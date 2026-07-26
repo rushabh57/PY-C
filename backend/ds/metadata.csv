@@ -1,0 +1,395 @@
+filename,species_id,species_name,organ,split
+banyan\leaf\020.jpg,banyan,Banyan,leaf,val
+banyan\leaf\015.jpg,banyan,Banyan,leaf,val
+banyan\leaf\011.jpg,banyan,Banyan,leaf,val
+banyan\leaf\027.jpg,banyan,Banyan,leaf,val
+banyan\leaf\023.jpg,banyan,Banyan,leaf,val
+banyan\leaf\007.jpg,banyan,Banyan,leaf,val
+banyan\leaf\006.jpg,banyan,Banyan,leaf,train
+banyan\leaf\013.jpg,banyan,Banyan,leaf,train
+banyan\leaf\012.jpg,banyan,Banyan,leaf,train
+banyan\leaf\016.jpg,banyan,Banyan,leaf,train
+banyan\leaf\010.jpg,banyan,Banyan,leaf,train
+banyan\leaf\026.jpg,banyan,Banyan,leaf,train
+banyan\leaf\030.jpg,banyan,Banyan,leaf,train
+banyan\leaf\022.jpg,banyan,Banyan,leaf,train
+banyan\leaf\017.jpg,banyan,Banyan,leaf,train
+banyan\leaf\028.jpg,banyan,Banyan,leaf,train
+banyan\leaf\002.jpg,banyan,Banyan,leaf,train
+banyan\leaf\014.jpg,banyan,Banyan,leaf,train
+banyan\leaf\019.jpg,banyan,Banyan,leaf,train
+banyan\leaf\003.jpg,banyan,Banyan,leaf,train
+banyan\leaf\018.jpg,banyan,Banyan,leaf,train
+banyan\leaf\029.jpg,banyan,Banyan,leaf,train
+banyan\leaf\005.jpg,banyan,Banyan,leaf,train
+banyan\leaf\025.jpg,banyan,Banyan,leaf,train
+banyan\leaf\008.jpg,banyan,Banyan,leaf,train
+banyan\leaf\009.jpg,banyan,Banyan,leaf,train
+banyan\leaf\024.jpg,banyan,Banyan,leaf,train
+banyan\leaf\001.jpg,banyan,Banyan,leaf,train
+banyan\leaf\004.jpg,banyan,Banyan,leaf,train
+banyan\leaf\021.jpg,banyan,Banyan,leaf,train
+bougainvillea\leaf\014.jpg,bougainvillea,Bougainvillea,leaf,val
+bougainvillea\leaf\028.jpg,bougainvillea,Bougainvillea,leaf,val
+bougainvillea\flower\009.jpg,bougainvillea,Bougainvillea,flower,val
+bougainvillea\leaf\011.jpg,bougainvillea,Bougainvillea,leaf,val
+bougainvillea\leaf\027.jpg,bougainvillea,Bougainvillea,leaf,val
+bougainvillea\leaf\017.jpg,bougainvillea,Bougainvillea,leaf,val
+bougainvillea\leaf\030.jpg,bougainvillea,Bougainvillea,leaf,val
+bougainvillea\flower\016.jpg,bougainvillea,Bougainvillea,flower,val
+bougainvillea\leaf\021.jpg,bougainvillea,Bougainvillea,leaf,val
+bougainvillea\leaf\020.jpg,bougainvillea,Bougainvillea,leaf,val
+bougainvillea\leaf\010.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\leaf\026.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\leaf\013.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\flower\005.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\leaf\007.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\flower\008.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\flower\002.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\leaf\006.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\leaf\016.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\flower\019.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\flower\012.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\flower\020.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\leaf\001.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\leaf\022.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\leaf\009.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\leaf\012.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\flower\013.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\flower\004.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\leaf\023.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\flower\015.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\leaf\004.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\flower\003.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\flower\017.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\leaf\015.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\leaf\003.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\leaf\019.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\leaf\005.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\flower\006.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\flower\007.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\leaf\024.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\flower\014.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\flower\010.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\leaf\029.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\leaf\002.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\leaf\008.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\leaf\025.jpg,bougainvillea,Bougainvillea,leaf,train
+bougainvillea\flower\011.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\flower\001.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\flower\018.jpg,bougainvillea,Bougainvillea,flower,train
+bougainvillea\leaf\018.jpg,bougainvillea,Bougainvillea,leaf,train
+curry_leaf\flower\010.jpg,curry_leaf,Curry Leaf,flower,val
+curry_leaf\flower\001.jpg,curry_leaf,Curry Leaf,flower,val
+curry_leaf\leaf\004.jpg,curry_leaf,Curry Leaf,leaf,val
+curry_leaf\leaf\012.jpg,curry_leaf,Curry Leaf,leaf,val
+curry_leaf\leaf\001.jpg,curry_leaf,Curry Leaf,leaf,val
+curry_leaf\leaf\011.jpg,curry_leaf,Curry Leaf,leaf,val
+curry_leaf\flower\006.jpg,curry_leaf,Curry Leaf,flower,val
+curry_leaf\flower\014.jpg,curry_leaf,Curry Leaf,flower,val
+curry_leaf\flower\004.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\flower\012.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\leaf\021.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\flower\020.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\leaf\009.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\leaf\013.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\flower\017.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\leaf\017.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\flower\019.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\leaf\003.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\flower\007.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\flower\003.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\flower\009.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\flower\013.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\leaf\018.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\leaf\006.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\flower\008.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\flower\002.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\leaf\008.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\leaf\014.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\leaf\007.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\leaf\016.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\leaf\002.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\flower\015.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\leaf\024.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\leaf\005.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\leaf\010.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\leaf\020.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\flower\016.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\leaf\015.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\flower\011.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\leaf\019.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\flower\005.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\leaf\022.jpg,curry_leaf,Curry Leaf,leaf,train
+curry_leaf\flower\018.jpg,curry_leaf,Curry Leaf,flower,train
+curry_leaf\leaf\023.jpg,curry_leaf,Curry Leaf,leaf,train
+hibiscus\flower\009.jpg,hibiscus,Hibiscus,flower,val
+hibiscus\flower\001.jpg,hibiscus,Hibiscus,flower,val
+hibiscus\flower\006.jpg,hibiscus,Hibiscus,flower,val
+hibiscus\flower\012.jpg,hibiscus,Hibiscus,flower,val
+hibiscus\flower\008.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\020.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\004.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\010.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\015.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\007.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\013.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\011.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\019.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\018.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\014.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\002.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\003.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\016.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\017.jpg,hibiscus,Hibiscus,flower,train
+hibiscus\flower\005.jpg,hibiscus,Hibiscus,flower,train
+mango\leaf\029.jpg,mango,Mango,leaf,val
+mango\leaf\023.jpg,mango,Mango,leaf,val
+mango\flower\003.jpg,mango,Mango,flower,val
+mango\leaf\004.jpg,mango,Mango,leaf,val
+mango\flower\009.jpg,mango,Mango,flower,val
+mango\flower\013.jpg,mango,Mango,flower,val
+mango\leaf\009.jpg,mango,Mango,leaf,val
+mango\flower\014.jpg,mango,Mango,flower,val
+mango\leaf\021.jpg,mango,Mango,leaf,val
+mango\flower\015.jpg,mango,Mango,flower,val
+mango\flower\004.jpg,mango,Mango,flower,train
+mango\leaf\003.jpg,mango,Mango,leaf,train
+mango\leaf\011.jpg,mango,Mango,leaf,train
+mango\flower\002.jpg,mango,Mango,flower,train
+mango\leaf\005.jpg,mango,Mango,leaf,train
+mango\flower\016.jpg,mango,Mango,flower,train
+mango\leaf\019.jpg,mango,Mango,leaf,train
+mango\leaf\017.jpg,mango,Mango,leaf,train
+mango\leaf\006.jpg,mango,Mango,leaf,train
+mango\leaf\025.jpg,mango,Mango,leaf,train
+mango\flower\006.jpg,mango,Mango,flower,train
+mango\leaf\014.jpg,mango,Mango,leaf,train
+mango\flower\005.jpg,mango,Mango,flower,train
+mango\leaf\012.jpg,mango,Mango,leaf,train
+mango\flower\020.jpg,mango,Mango,flower,train
+mango\leaf\016.jpg,mango,Mango,leaf,train
+mango\leaf\018.jpg,mango,Mango,leaf,train
+mango\leaf\007.jpg,mango,Mango,leaf,train
+mango\flower\010.jpg,mango,Mango,flower,train
+mango\leaf\001.jpg,mango,Mango,leaf,train
+mango\leaf\020.jpg,mango,Mango,leaf,train
+mango\flower\007.jpg,mango,Mango,flower,train
+mango\leaf\026.jpg,mango,Mango,leaf,train
+mango\flower\012.jpg,mango,Mango,flower,train
+mango\leaf\013.jpg,mango,Mango,leaf,train
+mango\flower\017.jpg,mango,Mango,flower,train
+mango\flower\001.jpg,mango,Mango,flower,train
+mango\leaf\010.jpg,mango,Mango,leaf,train
+mango\flower\011.jpg,mango,Mango,flower,train
+mango\leaf\008.jpg,mango,Mango,leaf,train
+mango\flower\019.jpg,mango,Mango,flower,train
+mango\leaf\028.jpg,mango,Mango,leaf,train
+mango\leaf\002.jpg,mango,Mango,leaf,train
+mango\leaf\022.jpg,mango,Mango,leaf,train
+mango\flower\018.jpg,mango,Mango,flower,train
+mango\leaf\015.jpg,mango,Mango,leaf,train
+mango\leaf\030.jpg,mango,Mango,leaf,train
+mango\flower\008.jpg,mango,Mango,flower,train
+mango\leaf\027.jpg,mango,Mango,leaf,train
+mango\leaf\024.jpg,mango,Mango,leaf,train
+marigold\leaf\025.jpg,marigold,Marigold,leaf,val
+marigold\flower\015.jpg,marigold,Marigold,flower,val
+marigold\leaf\001.jpg,marigold,Marigold,leaf,val
+marigold\flower\012.jpg,marigold,Marigold,flower,val
+marigold\flower\007.jpg,marigold,Marigold,flower,val
+marigold\leaf\029.jpg,marigold,Marigold,leaf,val
+marigold\flower\010.jpg,marigold,Marigold,flower,val
+marigold\leaf\022.jpg,marigold,Marigold,leaf,val
+marigold\leaf\005.jpg,marigold,Marigold,leaf,val
+marigold\flower\005.jpg,marigold,Marigold,flower,val
+marigold\flower\004.jpg,marigold,Marigold,flower,train
+marigold\leaf\030.jpg,marigold,Marigold,leaf,train
+marigold\flower\016.jpg,marigold,Marigold,flower,train
+marigold\flower\006.jpg,marigold,Marigold,flower,train
+marigold\leaf\021.jpg,marigold,Marigold,leaf,train
+marigold\leaf\003.jpg,marigold,Marigold,leaf,train
+marigold\leaf\018.jpg,marigold,Marigold,leaf,train
+marigold\leaf\002.jpg,marigold,Marigold,leaf,train
+marigold\flower\002.jpg,marigold,Marigold,flower,train
+marigold\leaf\013.jpg,marigold,Marigold,leaf,train
+marigold\leaf\007.jpg,marigold,Marigold,leaf,train
+marigold\leaf\027.jpg,marigold,Marigold,leaf,train
+marigold\leaf\017.jpg,marigold,Marigold,leaf,train
+marigold\leaf\010.jpg,marigold,Marigold,leaf,train
+marigold\flower\018.jpg,marigold,Marigold,flower,train
+marigold\flower\019.jpg,marigold,Marigold,flower,train
+marigold\flower\001.jpg,marigold,Marigold,flower,train
+marigold\leaf\026.jpg,marigold,Marigold,leaf,train
+marigold\flower\003.jpg,marigold,Marigold,flower,train
+marigold\leaf\028.jpg,marigold,Marigold,leaf,train
+marigold\leaf\012.jpg,marigold,Marigold,leaf,train
+marigold\flower\008.jpg,marigold,Marigold,flower,train
+marigold\leaf\020.jpg,marigold,Marigold,leaf,train
+marigold\leaf\024.jpg,marigold,Marigold,leaf,train
+marigold\leaf\009.jpg,marigold,Marigold,leaf,train
+marigold\leaf\004.jpg,marigold,Marigold,leaf,train
+marigold\leaf\006.jpg,marigold,Marigold,leaf,train
+marigold\flower\020.jpg,marigold,Marigold,flower,train
+marigold\flower\013.jpg,marigold,Marigold,flower,train
+marigold\leaf\015.jpg,marigold,Marigold,leaf,train
+marigold\flower\014.jpg,marigold,Marigold,flower,train
+marigold\leaf\008.jpg,marigold,Marigold,leaf,train
+marigold\leaf\019.jpg,marigold,Marigold,leaf,train
+marigold\leaf\014.jpg,marigold,Marigold,leaf,train
+marigold\flower\017.jpg,marigold,Marigold,flower,train
+marigold\flower\011.jpg,marigold,Marigold,flower,train
+marigold\leaf\016.jpg,marigold,Marigold,leaf,train
+marigold\leaf\011.jpg,marigold,Marigold,leaf,train
+marigold\leaf\023.jpg,marigold,Marigold,leaf,train
+marigold\flower\009.jpg,marigold,Marigold,flower,train
+money_plant\leaf\021.jpg,money_plant,Money Plant,leaf,val
+money_plant\leaf\001.jpg,money_plant,Money Plant,leaf,val
+money_plant\leaf\005.jpg,money_plant,Money Plant,leaf,val
+money_plant\leaf\003.jpg,money_plant,Money Plant,leaf,val
+money_plant\leaf\028.jpg,money_plant,Money Plant,leaf,val
+money_plant\leaf\009.jpg,money_plant,Money Plant,leaf,val
+money_plant\leaf\020.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\008.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\010.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\011.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\018.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\017.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\016.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\006.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\023.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\013.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\019.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\030.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\002.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\015.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\025.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\024.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\012.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\029.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\022.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\027.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\004.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\007.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\014.jpg,money_plant,Money Plant,leaf,train
+money_plant\leaf\026.jpg,money_plant,Money Plant,leaf,train
+neem\leaf\013.jpg,neem,Neem,leaf,val
+neem\leaf\014.jpg,neem,Neem,leaf,val
+neem\flower\003.jpg,neem,Neem,flower,val
+neem\leaf\010.jpg,neem,Neem,leaf,val
+neem\leaf\001.jpg,neem,Neem,leaf,val
+neem\flower\017.jpg,neem,Neem,flower,val
+neem\flower\020.jpg,neem,Neem,flower,val
+neem\flower\008.jpg,neem,Neem,flower,val
+neem\leaf\019.jpg,neem,Neem,leaf,val
+neem\leaf\004.jpg,neem,Neem,leaf,val
+neem\leaf\025.jpg,neem,Neem,leaf,train
+neem\leaf\017.jpg,neem,Neem,leaf,train
+neem\leaf\029.jpg,neem,Neem,leaf,train
+neem\flower\012.jpg,neem,Neem,flower,train
+neem\leaf\002.jpg,neem,Neem,leaf,train
+neem\flower\002.jpg,neem,Neem,flower,train
+neem\flower\019.jpg,neem,Neem,flower,train
+neem\leaf\018.jpg,neem,Neem,leaf,train
+neem\leaf\027.jpg,neem,Neem,leaf,train
+neem\leaf\030.jpg,neem,Neem,leaf,train
+neem\leaf\021.jpg,neem,Neem,leaf,train
+neem\flower\018.jpg,neem,Neem,flower,train
+neem\leaf\003.jpg,neem,Neem,leaf,train
+neem\leaf\028.jpg,neem,Neem,leaf,train
+neem\flower\010.jpg,neem,Neem,flower,train
+neem\flower\015.jpg,neem,Neem,flower,train
+neem\leaf\008.jpg,neem,Neem,leaf,train
+neem\leaf\024.jpg,neem,Neem,leaf,train
+neem\flower\009.jpg,neem,Neem,flower,train
+neem\flower\013.jpg,neem,Neem,flower,train
+neem\leaf\023.jpg,neem,Neem,leaf,train
+neem\leaf\005.jpg,neem,Neem,leaf,train
+neem\leaf\020.jpg,neem,Neem,leaf,train
+neem\leaf\026.jpg,neem,Neem,leaf,train
+neem\leaf\006.jpg,neem,Neem,leaf,train
+neem\flower\014.jpg,neem,Neem,flower,train
+neem\leaf\011.jpg,neem,Neem,leaf,train
+neem\leaf\012.jpg,neem,Neem,leaf,train
+neem\leaf\007.jpg,neem,Neem,leaf,train
+neem\flower\011.jpg,neem,Neem,flower,train
+neem\flower\016.jpg,neem,Neem,flower,train
+neem\flower\006.jpg,neem,Neem,flower,train
+neem\flower\001.jpg,neem,Neem,flower,train
+neem\leaf\015.jpg,neem,Neem,leaf,train
+neem\leaf\022.jpg,neem,Neem,leaf,train
+neem\flower\004.jpg,neem,Neem,flower,train
+neem\flower\007.jpg,neem,Neem,flower,train
+neem\leaf\016.jpg,neem,Neem,leaf,train
+neem\leaf\009.jpg,neem,Neem,leaf,train
+neem\flower\005.jpg,neem,Neem,flower,train
+rose\flower\018.jpg,rose,Rose,flower,val
+rose\flower\020.jpg,rose,Rose,flower,val
+rose\leaf\026.jpg,rose,Rose,leaf,val
+rose\flower\007.jpg,rose,Rose,flower,val
+rose\leaf\030.jpg,rose,Rose,leaf,val
+rose\leaf\004.jpg,rose,Rose,leaf,val
+rose\leaf\008.jpg,rose,Rose,leaf,val
+rose\leaf\013.jpg,rose,Rose,leaf,val
+rose\leaf\022.jpg,rose,Rose,leaf,val
+rose\flower\019.jpg,rose,Rose,flower,val
+rose\leaf\005.jpg,rose,Rose,leaf,train
+rose\leaf\012.jpg,rose,Rose,leaf,train
+rose\leaf\021.jpg,rose,Rose,leaf,train
+rose\leaf\016.jpg,rose,Rose,leaf,train
+rose\flower\002.jpg,rose,Rose,flower,train
+rose\flower\004.jpg,rose,Rose,flower,train
+rose\leaf\010.jpg,rose,Rose,leaf,train
+rose\flower\001.jpg,rose,Rose,flower,train
+rose\leaf\020.jpg,rose,Rose,leaf,train
+rose\leaf\009.jpg,rose,Rose,leaf,train
+rose\flower\015.jpg,rose,Rose,flower,train
+rose\flower\010.jpg,rose,Rose,flower,train
+rose\leaf\015.jpg,rose,Rose,leaf,train
+rose\leaf\011.jpg,rose,Rose,leaf,train
+rose\leaf\027.jpg,rose,Rose,leaf,train
+rose\flower\013.jpg,rose,Rose,flower,train
+rose\flower\009.jpg,rose,Rose,flower,train
+rose\leaf\023.jpg,rose,Rose,leaf,train
+rose\flower\011.jpg,rose,Rose,flower,train
+rose\leaf\003.jpg,rose,Rose,leaf,train
+rose\leaf\002.jpg,rose,Rose,leaf,train
+rose\flower\014.jpg,rose,Rose,flower,train
+rose\flower\017.jpg,rose,Rose,flower,train
+rose\leaf\001.jpg,rose,Rose,leaf,train
+rose\leaf\014.jpg,rose,Rose,leaf,train
+rose\leaf\007.jpg,rose,Rose,leaf,train
+rose\flower\006.jpg,rose,Rose,flower,train
+rose\flower\003.jpg,rose,Rose,flower,train
+rose\leaf\028.jpg,rose,Rose,leaf,train
+rose\leaf\018.jpg,rose,Rose,leaf,train
+rose\leaf\025.jpg,rose,Rose,leaf,train
+rose\leaf\017.jpg,rose,Rose,leaf,train
+rose\flower\008.jpg,rose,Rose,flower,train
+rose\leaf\006.jpg,rose,Rose,leaf,train
+rose\flower\016.jpg,rose,Rose,flower,train
+rose\leaf\024.jpg,rose,Rose,leaf,train
+rose\leaf\029.jpg,rose,Rose,leaf,train
+rose\leaf\019.jpg,rose,Rose,leaf,train
+rose\flower\005.jpg,rose,Rose,flower,train
+rose\flower\012.jpg,rose,Rose,flower,train
+tulsi\flower\016.jpg,tulsi,Tulsi,flower,val
+tulsi\flower\006.jpg,tulsi,Tulsi,flower,val
+tulsi\flower\018.jpg,tulsi,Tulsi,flower,val
+tulsi\flower\007.jpg,tulsi,Tulsi,flower,val
+tulsi\flower\011.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\008.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\019.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\013.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\014.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\009.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\012.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\002.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\005.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\003.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\015.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\004.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\010.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\001.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\017.jpg,tulsi,Tulsi,flower,train
+tulsi\flower\020.jpg,tulsi,Tulsi,flower,train

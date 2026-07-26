@@ -1,14 +1,10 @@
 {
   "species_names": {
     "banyan": "Banyan",
-    "bougainvillea": "Bougainvillea",
     "curry_leaf": "Curry Leaf",
     "hibiscus": "Hibiscus",
     "mango": "Mango",
-    "marigold": "Marigold",
-    "money_plant": "Money Plant",
     "neem": "Neem",
-    "rose": "Rose",
     "tulsi": "Tulsi"
   }
 }

@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -9,6 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { UploadCloud } from "lucide-react";
 
 // Point this at your FastAPI server
 const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8000";
@@ -20,24 +21,57 @@ const ORGANS = [
   { value: "bark", label: "Bark / Trunk" },
 ];
 
+// Rotating loading messages, shown one at a time while a prediction is running.
+const LOADING_MESSAGES = [
+  "Looking closely at the leaves…",
+  "Comparing against thousands of species…",
+  "Checking veins and edges…",
+  "Weighing the color and shape…",
+  "Cross-referencing the botanical database…",
+  "Narrowing down the candidates…",
+  "Almost there…",
+  "Double-checking the top match…",
+  "Ranking the possibilities…",
+  "Putting together your answer…",
+];
+
+function useLoadingMessage(active) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (!active) {
+      setIndex(0);
+      return;
+    }
+    const interval = setInterval(() => {
+      setIndex((i) => (i + 1) % LOADING_MESSAGES.length);
+    }, 1400);
+    return () => clearInterval(interval);
+  }, [active]);
+
+  return LOADING_MESSAGES[index];
+}
+
 function ConfidenceBar({ value }) {
   const pct = Math.round(value * 100);
-  const color =
-    pct >= 70 
-    ? 
-    "[&>div]:bg-primary" 
-    : 
-    pct >= 40 
-    ? 
-    "[&>div]:bg-primary" 
-    : 
-    "[&>div]:bg-primary/10"
-    ;
-  return <Progress value={pct} className={`h-2 ${color}`} />;
+  return (
+    <div className="w-full h-2 rounded-full bg-white border border-stone-200 overflow-hidden">
+      <div
+        className="h-full rounded-full bg-emerald-600 transition-all duration-700 ease-out"
+        style={{ width: `${pct}%` }}
+      />
+    </div>
+  );
 }
 
 function UploadSlot({ label, organ, onOrganChange, image, onImageChange, disabled }) {
   const inputRef = useRef(null);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleFile = (file) => {
+    if (!file || !file.type?.startsWith("image/")) return;
+    onImageChange({ file, preview: URL.createObjectURL(file) });
+  };
 
   return (
     <div className="flex flex-col gap-3">
@@ -61,14 +95,37 @@ function UploadSlot({ label, organ, onOrganChange, image, onImageChange, disable
         type="button"
         onClick={() => inputRef.current?.click()}
         disabled={disabled}
-        className="relative aspect-square w-full rounded-xl border-2 border-dashed border-stone-300 hover:border-emerald-500 transition-colors overflow-hidden bg-stone-50 flex items-center justify-center"
+        onDragOver={(e) => {
+          e.preventDefault();
+          if (!disabled) setIsDragging(true);
+        }}
+        onDragLeave={() => setIsDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setIsDragging(false);
+          if (disabled) return;
+          const file = e.dataTransfer.files?.[0];
+          handleFile(file);
+        }}
+        className={`relative aspect-square w-full rounded-xl border-2 border-dashed transition-colors overflow-hidden bg-stone-50 flex flex-col items-center justify-center gap-2
+          ${isDragging ? "border-emerald-600 bg-emerald-50" : "border-stone-300 hover:border-emerald-500"}`}
       >
         {image ? (
           <img src={image.preview} alt={label} className="w-full h-full object-cover" />
         ) : (
-          <span className="text-stone-400 text-sm px-4 text-center">
-            Tap to upload {label.toLowerCase()}
-          </span>
+          <>
+            <UploadCloud
+              className={`h-6 w-6 ${isDragging ? "text-emerald-600" : "text-stone-400"}`}
+              strokeWidth={1.5}
+            />
+            <span className="text-stone-400 text-sm px-4 text-center">
+              {isDragging ? "Drop it here" : `Drag & drop or tap to upload ${label.toLowerCase()}`}
+            </span>
+          </>
+        )}
+
+        {isDragging && (
+          <div className="absolute inset-0 border-2 border-emerald-600 rounded-xl pointer-events-none" />
         )}
       </button>
 
@@ -79,8 +136,7 @@ function UploadSlot({ label, organ, onOrganChange, image, onImageChange, disable
         className="hidden"
         onChange={(e) => {
           const file = e.target.files?.[0];
-          if (!file) return;
-          onImageChange({ file, preview: URL.createObjectURL(file) });
+          handleFile(file);
         }}
       />
     </div>
@@ -97,6 +153,8 @@ export default function PlantIdentifier() {
   const [result, setResult] = useState(null); // API response
   const [needsSecond, setNeedsSecond] = useState(false);
   const [error, setError] = useState(null);
+
+  const loadingMessage = useLoadingMessage(loading);
 
   const reset = () => {
     setPrimaryImage(null);
@@ -153,7 +211,7 @@ export default function PlantIdentifier() {
   };
 
   return (
-    <Card className="max-w-lg mx-auto border-stone-200">
+    <Card className="max-w-lg mx-auto border-stone-200 bg-white">
       <CardHeader>
         <CardTitle className="text-emerald-800">Plant Species Identifier</CardTitle>
       </CardHeader>
@@ -189,6 +247,12 @@ export default function PlantIdentifier() {
         {error && (
           <p className="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-md px-3 py-2">
             {error}
+          </p>
+        )}
+
+        {loading && (
+          <p className="text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-3 py-2 text-center transition-opacity">
+            {loadingMessage}
           </p>
         )}
 
